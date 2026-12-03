@@ -1,14 +1,18 @@
-import java.util.Collections;
-import java.util.PriorityQueue;
-import java.util.Stack;
+import java.util.*;
 
 public class Practice {
 
     public static void main(String[] args) {
         String brc = " ([}}])";
 
-        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
-        System.out.println(isValid(brc));
+//        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+//        System.out.println(isValid(brc));
+
+        List<String> dics = new ArrayList<>();
+        dics.add("leet");
+        dics.add("code");
+
+        System.out.println(wordBreak("leetcode", dics));
 
 
     }
@@ -68,5 +72,27 @@ public class Practice {
         }
 
         return brackets.isEmpty();
+    }
+
+    public static boolean wordBreak(String s, List<String> A) {
+        int left = 0;
+        int right = 0;
+
+        while (right <= s.length()) {
+            if (helper(s.substring(left, right), A)) {
+                left = right;
+            }
+
+            right++;
+        }
+
+        return left == s.length();
+    }
+
+    public static boolean helper(String s, List<String> A) {
+        for (String str : A) {
+            if (str.equals(s)) return true;
+        }
+        return false;
     }
 }
